@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "id": "schizophreniacraft",
+  "version": "${version}",
+  "name": "SchizophreniaCraft",
+  "description": "",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/schizophreniacraft/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "fabric-datagen": [
+      "me.hiresh.schizophreniacraft.client.SchizophreniacraftDataGenerator"
+    ],
+    "client": [
+      "me.hiresh.schizophreniacraft.client.SchizophreniacraftClient"
+    ],
+    "main": [
+      "me.hiresh.schizophreniacraft.Schizophreniacraft"
+    ]
+  },
+  "mixins": [
+    "schizophreniacraft.mixins.json",
+    {
+      "config": "schizophreniacraft.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric-api": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}
