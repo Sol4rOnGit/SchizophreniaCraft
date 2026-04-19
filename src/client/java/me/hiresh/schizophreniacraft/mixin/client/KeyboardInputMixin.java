@@ -10,8 +10,11 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(KeyboardInput.class)
 public class KeyboardInputMixin {
-    @Inject(at = @At("TAIL"), method = "tick")
+    @Inject(at = @At("HEAD"), method = "tick", cancellable = true)
     private void onTick(CallbackInfo ci){
-        //ControlLoss.applyInputOverride((Input)(Object)this);
+        if(ControlLoss.isActive()) {
+            ControlLoss.applyInputOverride((Input) (Object) this);
+            ci.cancel();
+        }
     }
 }

@@ -4,6 +4,7 @@
   "package": "me.hiresh.schizophreniacraft.mixin.client",
   "compatibilityLevel": "JAVA_21",
   "client": [
+    "KeyboardInputMixin"
   ],
   "injectors": {
     "defaultRequire": 1
