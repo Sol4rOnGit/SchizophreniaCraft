@@ -1,4 +1,4 @@
-package me.hiresh.schizophreniacraft.client;
+package me.hiresh.schizophreniacraft.client.effects;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -8,7 +8,6 @@ import net.minecraft.client.network.PlayerListEntry;
 import com.mojang.authlib.GameProfile;
 import net.minecraft.text.Text;
 import net.minecraft.util.Formatting;
-import net.minecraft.client.gui.hud.InGameHud;
 import net.minecraft.entity.player.PlayerEntity;
 
 public class FakeMessages {
@@ -23,11 +22,11 @@ public class FakeMessages {
             "Don't be afraid.",
             "Behind you."};
 
-    public static String selectRandomMessage() {
+    private static String selectRandomMessage() {
         return MESSAGES[RANDOM.nextInt(MESSAGES.length)];
     }
 
-    public static String selectRandomPlayer(MinecraftClient client){
+    private static String selectRandomPlayer(MinecraftClient client){
         List<String> otherPlayers = new ArrayList<>();
         if(client.getNetworkHandler() != null){
             for (PlayerListEntry entry : client.getNetworkHandler().getPlayerList()) {
@@ -51,7 +50,7 @@ public class FakeMessages {
         return sender;
     }
 
-    public static void sendFakeWhisperedMessage(String senderName, String message, MinecraftClient client){
+    private static void sendFakeWhisperedMessage(String senderName, String message, MinecraftClient client){
         Text whisper = Text.literal(senderName + " whispers to you: ")
                 .formatted(Formatting.GRAY, Formatting.ITALIC)
                 .append(Text.literal(message)

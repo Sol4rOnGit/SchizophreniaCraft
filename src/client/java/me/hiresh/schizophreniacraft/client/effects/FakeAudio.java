@@ -1,4 +1,4 @@
-package me.hiresh.schizophreniacraft.client;
+package me.hiresh.schizophreniacraft.client.effects;
 
 import net.minecraft.client.MinecraftClient;
 import net.minecraft.client.sound.PositionedSoundInstance;

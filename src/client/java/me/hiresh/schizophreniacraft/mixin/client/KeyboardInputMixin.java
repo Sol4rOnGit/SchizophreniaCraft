@@ -1,6 +1,6 @@
 package me.hiresh.schizophreniacraft.mixin.client;
 
-import me.hiresh.schizophreniacraft.client.ControlLoss;
+import me.hiresh.schizophreniacraft.client.effects.ControlLoss;
 import net.minecraft.client.input.Input;
 import net.minecraft.client.input.KeyboardInput;
 import org.spongepowered.asm.mixin.Mixin;
